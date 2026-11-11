@@ -2,10 +2,10 @@
 doc:      CLAUDE.md — stable spec + intent for the Italy Honeymoon companion PWA
 peers:    HANDOFF.md = live session state · APP-ARCHITECTURE.md = code-mirror map
 stack:    vanilla HTML/CSS/JS PWA · no build tools · localStorage only
-trip:     June 13–27, 2026 (now past / imminent — app is in its shipped state)
-codebase: 28 JS files (js/ + js/components/) · 5 CSS files · hash-routed
+trip:     June 13–27, 2026 (over — app is in its shipped state; it stays up until the capsule opens 2027-06-27)
+codebase: 29 JS files (js/ + js/components/) · 5 CSS files · hash-routed
 verify:   file map below reconciled against `ls js/ js/components/ css/`
-updated:  2026-07-13
+updated:  2026-11-11 (overnight audit: trip line and counts). Earlier: 2026-07-13
 ============================================================================ -->
 
 # CLAUDE.md
@@ -45,7 +45,7 @@ Editorial companion app to Wanderlog for a June 2026 Italy honeymoon. Wanderlog 
 
 ## Architecture
 
-Multi-file PWA with hash-based routing. ~370 lines HTML, ~3,930 lines CSS (5 files), ~6,130 lines JS (29 files; one of those — `italy-border.js` — is an 80KB GeoJSON literal, not source).
+Multi-file PWA with hash-based routing. ~370 lines HTML, ~3,930 lines CSS (5 files), ~6,360 lines JS (29 files; one of those — `italy-border.js` — is an 80KB GeoJSON literal, not source).
 
 ### File map
 
