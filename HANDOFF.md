@@ -4,8 +4,8 @@
 > "what's the cursor on" doc. Update it after every session — header date
 > below should always reflect the last touch.
 
-**Last updated:** 2026-10-09 (KEEP seat — the keepsakes Save a copy / Restore button, fleet audit FA-23 a)
-**Branch:** `keep/oct09` (worktree `../italy-keep-oct09`), cut from `main` @ `ce3c3ff`, **NOT pushed and NOT merged** — push = deploy, Dylan's hand. `main` and the live site are still v23 from 2026-06-12. On the branch: CACHE v23 → **v28**; `validate-data.js` **0 errors, 0 warnings**; new `node --test` **30/30**; new browser drive **PASS** (85 checks). See the 2026-10-09 entry below.
+**Last updated:** 2026-11-11 (overnight audit: the branch line below). Earlier: 2026-10-09 (KEEP seat — the keepsakes Save a copy / Restore button, fleet audit FA-23 a)
+**Branch:** `main`. `keep/oct09` was fast-forwarded into `main` and pushed on 2026-10-12 (GitHub's `main` = `e329d62`, CACHE **v28**). Since then `main` holds 4 more commits, **not pushed**: the Sep 23 audit's join of 2026-10-13 (design renders out, the old session log to `archive/`) and a push-rule docs line. Push = deploy; who pushes: CLAUDE.md → Deployment. At the join: `validate-data.js` **0 errors, 0 warnings**; `node --test` **30/30**; browser drive **PASS** (85 checks). See the 2026-10-09 entry below.
 **⚠️ iPhone:** never delete and re-add the home-screen app — it holds the only copy of the journal, letters and time capsule (CLAUDE.md → Deployment).
 
 ### HELD — during/post-trip work (in rough priority)
@@ -40,7 +40,7 @@ Why: the journal, sealed letters and time capsule (opens 2027-06-27) live only i
 - `node validate-data.js` → 0 errors, 0 warnings (before and after). `node --check` clean on every touched JS file.
 - **NOT verified on a real iPhone** (no device here). Emulated: WebKit's `canShare` (any non-empty file list — read from WebKit's Navigator.cpp) and `share()` (needs the tap's own activation; AbortError on dismiss). Real-device unknowns: the share sheet listing "Save to Files" for a .json file, and the Files picker letting the copy be chosen (no `accept=` filter, so it should). One tap on the phone settles both.
 
-### For the iPhone (after Dylan pushes)
+### For the iPhone (pushed 2026-10-12; whether this was done is not recorded)
 Open the app from the home-screen icon (not Safari — separate storage), with internet; wait ~10 s; close it from the app switcher; open it again → More → Settings → Keepsakes. The line "On this phone: N journal entries · N letters · capsule sealed" should show real numbers. Tap **Save a copy** → share sheet → **Save to Files** → **iCloud Drive** → Save. **Do not delete and re-add the app** to update it.
 
 ### Notes for the next session
