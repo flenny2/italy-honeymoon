@@ -5,7 +5,7 @@
 > below should always reflect the last touch.
 
 **Last updated:** 2026-11-11 (overnight audit: the branch line below). Earlier: 2026-10-09 (KEEP seat — the keepsakes Save a copy / Restore button, fleet audit FA-23 a)
-**Branch:** `main`. `keep/oct09` was fast-forwarded into `main` and pushed on 2026-10-12 (GitHub's `main` = `e329d62`, CACHE **v28**). Since then `main` holds 4 more commits, **not pushed**: the Sep 23 audit's join of 2026-10-13 (design renders out, the old session log to `archive/`) and a push-rule docs line. Push = deploy; who pushes: CLAUDE.md → Deployment. At the join: `validate-data.js` **0 errors, 0 warnings**; `node --test` **30/30**; browser drive **PASS** (85 checks). See the 2026-10-09 entry below.
+**Branch:** `main`. `keep/oct09` was fast-forwarded into `main` and pushed on 2026-10-12 (GitHub's `main` = `e329d62`, CACHE **v28**). Since then `main` holds commits that are **not pushed**: the Sep 23 audit's join of 2026-10-13 (design renders out, the old session log to `archive/`), a push-rule docs line, and the Nov 11 audit's doc fixes (`git log origin/main..main` lists them). Push = deploy; who pushes: CLAUDE.md → Deployment. At the join: `validate-data.js` **0 errors, 0 warnings**; `node --test` **30/30**; browser drive **PASS** (85 checks). See the 2026-10-09 entry below.
 **⚠️ iPhone:** never delete and re-add the home-screen app — it holds the only copy of the journal, letters and time capsule (CLAUDE.md → Deployment).
 
 ### HELD — during/post-trip work (in rough priority)
