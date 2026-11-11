@@ -3,9 +3,10 @@
 Source of truth for what's filled vs missing in `HERO_IMAGES` (js/hero-images.js).
 Update this file as you drop new photos into `img/heroes/`.
 
-All photos in `img/heroes/` are downscaled to max **1600px wide, JPEG q80, target <300KB**
-(see `/tmp/downscale_heroes.py` — re-run with new sources as needed).
-Originals from 2026-05-23 are backed up to `/tmp/heroes-original-backup-20260524/`.
+All photos in `img/heroes/` are downscaled to max **1600px wide, JPEG q80, target <300KB**.
+The script that did it (`/tmp/downscale_heroes.py`) and the 2026-05-23 originals
+(`/tmp/heroes-original-backup-20260524/`) were in `/tmp` and are gone (checked 2026-11-11):
+`img/heroes/` holds the only copies.
 
 ## Filled slots (11)
 
@@ -69,7 +70,7 @@ Slot key convention: `move-{italian-from}-{italian-to}-{am|pm}` (Italian lowerca
 ## Process
 
 1. Drop new photo into `img/heroes/` at any resolution.
-2. Re-run `/tmp/downscale_heroes.py` after editing the `RENAME` dict to include the new file.
+2. Downscale it to the size above (the old `/tmp/downscale_heroes.py` is gone; see the top of this file).
 3. Add the slot key to `HERO_IMAGES` in `js/hero-images.js`.
 4. Add the file path to `APP_FILES` in `sw.js` (and bump `CACHE_NAME`).
 5. Move the slot from "Missing" to "Filled" in this file.
