@@ -49,8 +49,8 @@ Slot key convention: `move-{italian-from}-{italian-to}-{am|pm}` (Italian lowerca
 - ⊘ `move-como-venezia-pm` — Venice arrival (Jun 24). Suggest: Santa Lucia bridge view onto the Grand Canal, vaporetto approach to Dorsoduro.
 
 ### City defaults — additional cities
-- ⊘ `city-default-Bologna` — Bologna porticoes or Piazza Maggiore. Used on Jun 19 day-trip.
-- ⊘ `city-default-Tuscany` — Cypress-lined country road or vineyard sunset. Used on Jun 21 day-trip.
+- ⊘ `city-default-Bologna` — Bologna porticoes or Piazza Maggiore. Not on the schedule (Bologna was dropped 2026-06-12).
+- ⊘ `city-default-Tuscany` — Cypress-lined country road or vineyard sunset. Used on Jun 20 day-trip.
 
 ### Tonight mode — per-city evening shots
 - ⊘ `tonight-Florence` — Duomo or Ponte Vecchio at twilight (florence-duomo.jpg is already twilight — could promote).
