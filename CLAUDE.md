@@ -118,6 +118,7 @@ Bottom tab bar with 5 tabs. Router in `js/router.js` maps `location.hash` to ren
 | More | Bookings | `#bookings` | `renderBookings()` |
 | More | Achievements | `#achievements` | `renderAchievements()` |
 | More | Stats | `#stats` | `renderStats()` |
+| More | Favorites | `#favorites` | `renderFavorites()` |
 | More | Settings | `#settings` | `renderSettings()` |
 | More | Time Capsule | `#capsule` | `renderCapsule()` |
 
