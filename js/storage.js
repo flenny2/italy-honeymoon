@@ -133,12 +133,27 @@ var Storage = (function() {
     return letter;
   }
 
+  // Has the phone's own calendar reached a stored date? Letters and the capsule
+  // store a bare 'YYYY-MM-DD', a calendar day, so compare calendar days as text.
+  // `new Date('2027-06-27')` is midnight in UTC: east of Greenwich that instant is
+  // still ahead at local midnight, so everything opened a day late in Italy
+  // (pinned in tests/unlock-day.test.mjs). Anything that isn't a bare date keeps
+  // the old instant comparison.
+  function hasDateArrived(dateValue) {
+    var now = new Date();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
+      var today = now.getFullYear() + '-' +
+        String(now.getMonth() + 1).padStart(2, '0') + '-' +
+        String(now.getDate()).padStart(2, '0');
+      return today >= dateValue;
+    }
+    now.setHours(0, 0, 0, 0);
+    return now >= new Date(dateValue);
+  }
+
   function isLetterUnlocked(letter) {
     if (!letter.unlockDate) return true;
-    var now = new Date();
-    now.setHours(0, 0, 0, 0);
-    var unlock = new Date(letter.unlockDate);
-    return now >= unlock;
+    return hasDateArrived(letter.unlockDate);
   }
 
   // ── Achievements ──
@@ -193,10 +208,7 @@ var Storage = (function() {
   function isCapsuleUnlocked() {
     var capsule = getCapsule();
     if (!capsule.locked) return false; // not sealed yet
-    var now = new Date();
-    now.setHours(0, 0, 0, 0);
-    var unlock = new Date(capsule.lockUntil);
-    return now >= unlock;
+    return hasDateArrived(capsule.lockUntil);
   }
 
   // ── Settings ──

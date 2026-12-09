@@ -59,7 +59,10 @@ function formatDateLong(date) {
 
 function formatDateFull(date) {
   if (typeof date === 'number') date = new Date(date);
-  if (typeof date === 'string') date = new Date(date);
+  // A bare 'YYYY-MM-DD' (a letter's unlockDate) is a calendar day: read it as local,
+  // or it prints a day early west of Greenwich. The two formatters above are only
+  // ever given timestamps, so they are left as they were.
+  if (typeof date === 'string') date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(date) ? date + 'T00:00:00' : date);
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 

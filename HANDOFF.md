@@ -24,6 +24,31 @@
 
 ---
 
+## 2026-12-09 — Project review: letters and the capsule open on their dated day everywhere (branch `review/dec09`, NOT joined, NOT pushed)
+
+Why: the review tested the one job the app still has, "the capsule opens Jun 27 2027", by running the real code against a pretend clock. It holds in California. It failed east of Greenwich.
+
+### What was wrong
+- `isLetterUnlocked` / `isCapsuleUnlocked` (`js/storage.js`) compared local midnight with `new Date('YYYY-MM-DD')`, which is midnight **UTC**. East of Greenwich local midnight comes first, so a dated letter and the capsule stayed shut all of their day and opened the next. That is what the Letters tab did in Italy on the trip. The Today screen's "a letter is ready" line (`today.js`) already compared calendar days as text, so the two screens disagreed there.
+- `formatDateFull` (`js/helpers.js`) read the same bare date as UTC, so west of Greenwich the Letters list printed it a day early (a letter dated Jun 6 2027 read "Sealed until Jun 5, 2027" in California) while still opening on the right day.
+
+### What changed (one commit)
+- `js/storage.js` — `hasDateArrived(dateValue)`: a bare `YYYY-MM-DD` is compared with the phone's own calendar day as text; any other value keeps the old comparison. Both unlock checks use it. *Rejected: `new Date(value + 'T00:00:00')` in both places — it works, but two parse sites is how this drifted from `today.js` in the first place.*
+- `js/helpers.js` — `formatDateFull` reads a bare date as local. `formatDateShort` / `formatDateLong` are only ever given timestamps and were left alone.
+- `tests/unlock-day.test.mjs` (new, runs under `node --test`) — 13 rules: the capsule, a dated letter and the printed date, each in Los Angeles, New York, Rome and Tokyo. Before the fix 6 of 13 failed (Rome and Tokyo opened a day late; Los Angeles and New York printed a day early).
+- CACHE v28 → v29.
+
+### Verification
+- `node --test` → **43/43** (30 keepsakes + 13 unlock-day). `node validate-data.js` → 0 errors, 0 warnings. `node --check` clean on the three touched files.
+- **Not run:** the browser drive (`tests/keepsakes-drive.mjs`); the review seat may not start a browser. It asserts on no date label. Run it before any push.
+- Nothing is on the phone until this branch is joined and pushed (push = deploy) and the app has been opened twice. In California the capsule already opens on the right day without this fix; the fix matters if the phone is in Europe, Africa, Asia or Australia on the day, and it corrects the printed letter dates now.
+
+### Notes for the next session
+- `CLAUDE.md` → Development still says `node --test` runs only `tests/keepsakes.test.mjs`; it now also runs `tests/unlock-day.test.mjs`. The review seat may not edit rule files, so that line is routed to the desk.
+- The project is shelved (see `README.md`). The full review, with what still waits on the owner, is `docs/reviews/dec09/italy-honeymoon-app-planner-claude/REVIEW.md`.
+
+---
+
 ## 2026-10-09 — Keepsakes: "Save a copy" + "Restore from a copy" (KEEP seat, branch `keep/oct09`)
 
 Why: the journal, sealed letters and time capsule (opens 2027-06-27) live only in the iPhone home-screen app's browser storage; clearing site data, losing the phone, or deleting the app loses them for good. Fleet audit FA-23, option a. Charter: meta `reports/friday-oct09/00-charter.md` §KEEP. Dylan was at work; nothing pushed.
