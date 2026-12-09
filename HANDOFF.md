@@ -9,6 +9,12 @@
 **⚠️ iPhone:** never delete and re-add the home-screen app — it holds the only copy of the journal, letters and time capsule (CLAUDE.md → Deployment).
 
 ### HELD — during/post-trip work (in rough priority)
+
+> **Closed by the Dec 9 2026 project review:** the trip ended Jun 27 2026, so items 2 to 4
+> below can no longer matter and nothing in this list is waiting on anyone. The project is
+> shelved (see `README.md`). What does still wait is on the phone, not in this list: save a
+> copy of the keepsakes, and the capsule on Jun 27 2027. The list is kept as the record.
+
 1. ~~**Bologna b1–b5 `source`**~~ — ✅ **DONE 2026-06-12** (`source:"Trip planning"`, Dylan's call; validator now fully clean).
 2. **Antinori tasting-slot anchor (t3) — narrowed 2026-06-11.** The Jun 20 *departure* (8:30 AM, booked per Dylan's itinerary) is anchored on **t1**, so Jun 20's Up Next shows 08:30 the way Jun 16 shows 07:10. The only remaining bit: if a specific Antinori tasting slot ever gets booked, add `scheduled_date:"2026-06-20"` + `scheduled_time` to **t3** and put the time in `bk-antinori.when` (the validator WARNs the moment `when` gains a time while t3 stays unanchored).
 3. **Florence hotel** HOTELS entry / **photos** per TODO-photos.md mostly unfilled.
