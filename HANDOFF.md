@@ -4,8 +4,8 @@
 > "what's the cursor on" doc. Update it after every session — header date
 > below should always reflect the last touch.
 
-**Last updated:** 2026-11-11 (overnight audit: the branch line below). Earlier: 2026-10-09 (KEEP seat — the keepsakes Save a copy / Restore button, fleet audit FA-23 a)
-**Branch:** `main`. `keep/oct09` was fast-forwarded into `main` and pushed on 2026-10-12 (GitHub's `main` = `e329d62`, CACHE **v28**). Since then `main` holds commits that are **not pushed**: the Sep 23 audit's join of 2026-10-13 (design renders out, the old session log to `archive/`), a push-rule docs line, and the Nov 11 audit's doc fixes (`git log origin/main..main` lists them). Push = deploy; who pushes: CLAUDE.md → Deployment. At the join: `validate-data.js` **0 errors, 0 warnings**; `node --test` **30/30**; browser drive **PASS** (85 checks). See the 2026-10-09 entry below.
+**Last updated:** 2026-12-20 (the Dec 9 review's fix and notes are in `main`; its review files are kept privately; the branch line below). Earlier: 2026-11-11 (overnight audit). Earlier: 2026-10-09 (KEEP seat — the keepsakes Save a copy / Restore button, fleet audit FA-23 a)
+**Branch:** `main`. `keep/oct09` was fast-forwarded into `main` and pushed on 2026-10-12 (GitHub's `main` = `e329d62`, CACHE **v28**). As of 2026-12-20 `main` holds, beyond that: the Sep 23 audit's join of 2026-10-13 (design renders out, the old session log to `archive/`), the push-rule docs lines, the Nov 11 audit's doc fixes, and the Dec 9 review's fix and notes (CACHE **v29**; the 2026-12-09 entry below). The session that wrote this line pushes `main` right after it: `git log origin/main..main` printing nothing means that push happened. Push = deploy; who pushes: CLAUDE.md → Deployment. Checked on 2026-12-20 before the push: `validate-data.js` **0 errors, 0 warnings**; `node --test` **43/43**; browser drive **PASS** (85 checks).
 **⚠️ iPhone:** never delete and re-add the home-screen app — it holds the only copy of the journal, letters and time capsule (CLAUDE.md → Deployment).
 
 ### HELD — during/post-trip work (in rough priority)
@@ -24,7 +24,7 @@
 
 ---
 
-## 2026-12-09 — Project review: letters and the capsule open on their dated day everywhere (branch `review/dec09`, NOT joined, NOT pushed)
+## 2026-12-09 — Project review: letters and the capsule open on their dated day everywhere (from branch `review/dec09`; in `main` since 2026-12-20, without the review files)
 
 Why: the review tested the one job the app still has, "the capsule opens Jun 27 2027", by running the real code against a pretend clock. It holds in California. It failed east of Greenwich.
 
@@ -40,13 +40,13 @@ Why: the review tested the one job the app still has, "the capsule opens Jun 27 
 
 ### Verification
 - `node --test` → **43/43** (30 keepsakes + 13 unlock-day). `node validate-data.js` → 0 errors, 0 warnings. `node --check` clean on the three touched files.
-- **Not run:** the browser drive (`tests/keepsakes-drive.mjs`); the review seat may not start a browser. It asserts on no date label. Run it before any push.
-- Nothing is on the phone until this branch is joined and pushed (push = deploy) and the app has been opened twice. In California the capsule already opens on the right day without this fix; the fix matters if the phone is in Europe, Africa, Asia or Australia on the day, and it corrects the printed letter dates now.
+- The browser drive (`tests/keepsakes-drive.mjs`) was not run by the review seat, which may not start a browser; it asserts on no date label. It was run on 2026-12-20 on `main` with the fix in, before the push: **PASS** (85 checks, service worker `italy-honeymoon-v29` installed).
+- Nothing is on the phone until `main` is pushed (push = deploy) and the app has been opened twice. In California the capsule already opens on the right day without this fix; the fix matters if the phone is in Europe, Africa, Asia or Australia on the day, and it corrects the printed letter dates now.
 
 ### Notes for the next session
 - `CLAUDE.md` → Development still says `node --test` runs only `tests/keepsakes.test.mjs`; it now also runs `tests/unlock-day.test.mjs`. The review seat may not edit rule files, so that line is routed to the desk.
-- **Known fault, found by the same review, NOT fixed:** when the phone's store for the app is full, `write()` in `js/storage.js` swallows the error and every caller still reports success. `sealCapsule` is the likeliest to hit it, because its `snapshot.journal` stores a second copy of every journal photo while the reveal only reads `snapshot.journal.length`: the user sees "Time capsule sealed!", then the empty form, and the typed letter is gone. Measured: the seal stops being kept at about 12 to 18 photo entries if the cap is ~2.5 million characters (27 if it is ~5 million; Safari's exact cap was not pinned). Proof scripts and their output: `docs/reviews/dec09/italy-honeymoon-app-planner-claude/proof/`. Left alone on purpose: the project is shelved, the fix touches four screens (journal, letters, capsule, settings photo) and the seat could not open a browser, and it only matters if the owner's phone shows the empty capsule form (the review asks him to look). If it does, the fix is: make a save that is not kept say so and keep the typed text, and store only the entry count in the snapshot (that changes the capsule's shape, so `PARTS` in `js/keepsakes.js` and its tests move with it).
-- The project is shelved (see `README.md`). The full review, with what still waits on the owner, is `docs/reviews/dec09/italy-honeymoon-app-planner-claude/REVIEW.md`.
+- **Known fault, found by the same review, NOT fixed:** when the phone's store for the app is full, `write()` in `js/storage.js` swallows the error and every caller still reports success. `sealCapsule` is the likeliest to hit it, because its `snapshot.journal` stores a second copy of every journal photo while the reveal only reads `snapshot.journal.length`: the user sees "Time capsule sealed!", then the empty form, and the typed letter is gone. Measured: the seal stops being kept at about 12 to 18 photo entries if the cap is ~2.5 million characters (27 if it is ~5 million; Safari's exact cap was not pinned). The proof scripts and their output are kept privately with the review. Left alone on purpose: the project is shelved, the fix touches four screens (journal, letters, capsule, settings photo) and the seat could not open a browser, and it only matters if the owner's phone shows the empty capsule form (the review asks him to look). If it does, the fix is: make a save that is not kept say so and keep the typed text, and store only the entry count in the snapshot (that changes the capsule's shape, so `PARTS` in `js/keepsakes.js` and its tests move with it).
+- The project is shelved (see `README.md`). The full review, with what still waits on the owner, is kept privately, outside this public project (Dylan's ruling, 2026-12-20).
 
 ---
 

@@ -16,5 +16,5 @@ Until the capsule has been opened:
   the live site.
 
 Where things are: `CLAUDE.md` is the stable description and rules, `HANDOFF.md` the last
-working state, `docs/reviews/dec09/italy-honeymoon-app-planner-claude/REVIEW.md` the Dec 9
-review with the full reasons and the list of what still waits on the owner.
+working state. The Dec 9 review, with the full reasons and the list of what still waits on
+the owner, is kept privately, outside this public project.
